@@ -1,0 +1,31 @@
+{
+  "name": "mergi-vyo",
+  "version": "1.0.0",
+  "description": "SVG template + CSV variable-data batch generator for laser cutters, CNC & Etsy makers. Automatic text-to-path font outlining.",
+  "private": true,
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "gen-samples": "node test/gen-sample-output.js"
+  },
+  "keywords": [
+    "svg",
+    "csv",
+    "batch-generator",
+    "variable-data",
+    "laser-cutter",
+    "glowforge",
+    "lightburn",
+    "cnc",
+    "etsy",
+    "font-outlining",
+    "text-to-path",
+    "mail-merge"
+  ],
+  "author": "Mergi-vyo",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "jsdom": "^25.0.0",
+    "jszip": "^3.10.1"
+  }
+}

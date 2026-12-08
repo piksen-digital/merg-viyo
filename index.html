@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mergi-vyo — SVG Template + CSV Batch Generator for Laser Cutters, CNC & Etsy Makers</title>
+  <meta name="description" content="Mergi-vyo turns one SVG template + an Etsy/Shopify order CSV into a ZIP of cut-ready SVG files. Automatic text-to-path font outlining solves LightBurn & Glowforge missing-font errors. Free up to 20 rows per export." />
+  <meta name="keywords" content="svg batch generator, csv to svg, variable data svg, svg mail merge, laser cut name generator, glowforge batch engraving, lightburn csv, etsy svg personalization, cnc name tag generator, svg template csv" />
+  <meta name="author" content="Mergi-vyo" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mergi-vyo.vercel.app/" />
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mergi-vyo — Batch SVG generator for laser cutters & Etsy makers" />
+  <meta property="og:description" content="One SVG template + one CSV = a ZIP of cut-ready SVGs. Automatic font outlining for LightBurn & Glowforge. Free up to 20 rows." />
+  <meta property="og:url" content="https://mergi-vyo.vercel.app/" />
+  <meta property="og:site_name" content="Mergi-vyo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mergi-vyo — SVG + CSV batch generator" />
+  <meta name="twitter:description" content="One template. Hundreds of personalized, cut-ready SVGs. Free up to 20 rows." />
+
+  <!-- Performance: preconnect + structured data -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4f542'/%3E%3Cpath d='M9 9h3v14H9zM14 9h3v14h-3zM19 9h4v14h-4z' fill='%230a0a0b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Mergi-vyo",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free up to 20 rows per export" },
+      { "@type": "Offer", "price": "12", "priceCurrency": "USD", "description": "Pro monthly — unlimited rows, DXF, font outlining" },
+      { "@type": "Offer", "price": "109", "priceCurrency": "USD", "description": "Lifetime — one-time payment" }
+    ],
+    "description": "SVG template + CSV variable-data batch generator for laser cutters, CNC operators, and Etsy makers. Converts one template and an order CSV into a ZIP of cut-ready SVGs with automatic text-to-path font outlining."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"What is Mergi-vyo?","acceptedAnswer":{"@type":"Answer","text":"Mergi-vyo is a batch SVG generator that takes one SVG template with {{placeholders}} and a CSV of order data, then outputs a ZIP of cut-ready SVG files — one per row — with automatic text-to-path font outlining."}},
+      {"@type":"Question","name":"How does the free tier work?","acceptedAnswer":{"@type":"Answer","text":"Free users can generate up to 20 rows per export with text-to-path font outlining included. Unlimited rows, DXF export, and commercial batch runs unlock on the Pro plan ($12/mo or $109 lifetime)."}},
+      {"@type":"Question","name":"Will my fonts work in LightBurn and Glowforge?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mergi-vyo converts all text to outlined vector paths before export, so the output SVG has zero font dependencies. It opens identically in LightBurn, Glowforge, xTool, and any other laser or CNC software."}},
+      {"@type":"Question","name":"What placeholders can I use?","acceptedAnswer":{"@type":"Answer","text":"Any {{Placeholder}} token in your SVG works. Common ones include {{Name}}, {{Date}}, {{OrderID}}, and {{Message}}. Placeholder names match your CSV column headers (case-insensitive)."}},
+      {"@type":"Question","name":"Do you support DXF export?","acceptedAnswer":{"@type":"Answer","text":"Yes, DXF export is included on the Pro plan. Each row can output both an .svg and a .dxf file, with curves flattened to polylines for compatibility with older CNC controllers."}},
+      {"@type":"Question","name":"Is my data uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All processing happens locally in your browser. Your SVG templates and customer CSVs never leave your device, which matters for Etsy seller privacy and GDPR compliance."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<!-- ============================ NAV ============================ -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/" class="brand" aria-label="Mergi-vyo home">
+      <span class="brand-mark">M</span>
+      <span>Mergi-vyo</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#use-cases">Use cases</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="app.html" class="btn btn-primary btn-sm">Open the tool</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#how-it-works">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#use-cases">Use cases</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="app.html">Open the tool →</a>
+  </div>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="eyebrow">SVG × CSV batch generator · v1.0</div>
+      <h1 class="h1">One template.<br><span class="grad">Hundreds of cut-ready SVGs.</span></h1>
+      <p class="lead">Upload an SVG with <span class="kbd">{{Name}}</span> placeholders and an Etsy or Shopify order CSV. Mergi-vyo mails-merges them into a ZIP of laser-ready files — with <strong style="color:var(--text)">automatic text-to-path font outlining</strong> so they open flawlessly in LightBurn and Glowforge.</p>
+      <div class="hero-cta">
+        <a href="app.html" class="btn btn-primary">
+          Try it free — no signup
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">0</div><div class="stat-label">Direct SaaS competitors for SVG + CSV mail-merge</div></div>
+        <div class="stat"><div class="stat-num">20<span class="unit">/free</span></div><div class="stat-label">Rows per export on the free plan</div></div>
+        <div class="stat"><div class="stat-num">100<span class="unit">%</span></div><div class="stat-label">In-browser — your CSV never uploads</div></div>
+        <div class="stat"><div class="stat-num">13</div><div class="stat-label">Bundled laser-friendly fonts, outlined to paths</div></div>
+      </div>
+    </div>
+
+    <!-- Live demo mockup (static visual, real SVGs) -->
+    <div class="demo-wrap">
+      <div class="demo-frame">
+        <div class="demo-bar"><span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span></div>
+        <div class="demo-body">
+          <div class="demo-grid">
+            <div class="demo-card">
+              <div class="demo-card-label">Template · 1 file</div>
+              <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="188" height="108" rx="6" fill="none" stroke="#3a3a45" stroke-width="1"/>
+                <text x="100" y="58" text-anchor="middle" font-family="Oswald" font-size="26" fill="#c4f542">{{Name}}</text>
+                <text x="100" y="84" text-anchor="middle" font-family="Inter" font-size="11" fill="#a1a1aa">EST. {{Year}}</text>
+              </svg>
+              <div class="demo-card-name">name-tag-template.svg</div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-card-label">CSV · N rows</div>
+              <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="188" height="108" rx="6" fill="#111114" stroke="#3a3a45"/>
+                <g font-family="JetBrains Mono, monospace" font-size="10" fill="#a1a1aa">
+                  <text x="14" y="24">OrderID,Name,Year</text>
+                  <text x="14" y="42" fill="#c4f542">#1041,Aria,2026</text>
+                  <text x="14" y="58">#1042,Kofi,2026</text>
+                  <text x="14" y="74">#1043,Lena,2026</text>
+                  <text x="14" y="90" fill="#71717a">#1044,Sven,2026</text>
+                  <text x="14" y="106" fill="#71717a">… 240 more</text>
+                </g>
+              </svg>
+              <div class="demo-card-name">etsy-orders.csv</div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-card-label">Output · ZIP</div>
+              <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="188" height="108" rx="6" fill="none" stroke="#3a3a45"/>
+                <path d="M40 30 h6 v14 a4 4 0 0 0 4 4 h96 a4 4 0 0 0 4 -4 v-14 h6 v64 h-116 z" fill="#16161b" stroke="#c4f542"/>
+                <path d="M60 78 L78 60 L92 74 L114 52 L140 78 Z" fill="#c4f542" opacity="0.9"/>
+                <circle cx="124" cy="48" r="5" fill="#c4f542" opacity="0.6"/>
+                <text x="100" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#71717a">243 files · outlined</text>
+              </svg>
+              <div class="demo-card-name">mergi-vyo-output.zip</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ HOW IT WORKS ============================ -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="sec-head center">
+      <div class="eyebrow">How it works</div>
+      <h2 class="h2">From one template to a ZIP of cut files in four steps.</h2>
+      <p class="lead">No scripting, no Inkscape extensions, no font emergencies at 11&nbsp;pm before a craft fair. Design once, batch forever.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01 / Design</span>
+        <h3 class="h3">Create your SVG template</h3>
+        <p>Open Inkscape, Illustrator, or Figma. Drop <span class="kbd">{{Name}}</span>, <span class="kbd">{{Date}}</span>, <span class="kbd">{{OrderID}}</span> — any token — exactly where you want the variable text. Save as SVG.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02 / Export</span>
+        <h3 class="h3">Grab your order CSV</h3>
+        <p>Export orders from Etsy, Shopify, Square, or Google Sheets. Mergi-vyo reads the headers and matches them to your placeholders automatically — case-insensitive, no manual mapping.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03 / Merge</span>
+        <h3 class="h3">Pick options & generate</h3>
+        <p>Toggle font outlining on, choose a filename pattern like <span class="kbd">{OrderID}_{Name}.svg</span>, and hit generate. A live preview shows the first row before you commit.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">04 / Cut</span>
+        <h3 class="h3">Download &amp; load</h3>
+        <p>Get a ZIP of cut-ready SVGs. Drag any one into LightBurn or Glowforge — fonts are already outlined to paths, so it cuts exactly as designed. Zero missing-font dialogs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FEATURES ============================ -->
+<section class="section" id="features" style="background: var(--bg-2);">
+  <div class="container">
+    <div class="sec-head">
+      <div class="eyebrow">Features</div>
+      <h2 class="h2">Built for makers who batch.</h2>
+      <p class="lead">Every feature exists because someone on a laser or CNC forum asked for it. The killer one solves a problem that has frustrated Etsy sellers since 2018.</p>
+    </div>
+
+    <div class="features">
+      <!-- KILLER FEATURE -->
+      <div class="feature killer">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6M12 4v16"/></svg>
+        </div>
+        <h3 class="h3">Automatic text-to-path font outlining <span class="badge">killer feature</span></h3>
+        <p>LightBurn, Glowforge, and xTool all render text using the fonts installed on <em>their</em> machine. Send an SVG with a custom font and you get a missing-font warning, a silent fallback, or — worst case — a ruined cut. Mergi-vyo converts every <span class="kbd">&lt;text&gt;</span> element to outlined <span class="kbd">&lt;path&gt;</span> glyphs before zipping, using 13 bundled laser-friendly fonts. The output has zero font dependencies and opens identically everywhere.</p>
+        <div class="feature-grid">
+          <div class="feature-side">
+            <div class="demo-card-label">Input · SVG with text</div>
+            <div class="code-block"><span class="c">&lt;!-- customer-supplied SVG --&gt;</span>
+&lt;text x=<span class="s">"100"</span> y=<span class="s">"58"</span>
+      font-family=<span class="s">"Pacifico"</span>
+      font-size=<span class="s">"28"</span>&gt;
+  <span class="k">{{Name}}</span>
+&lt;/text&gt;</div>
+            <div class="demo-card-label">Output · SVG with paths</div>
+            <div class="code-block"><span class="c">&lt;!-- zero font deps --&gt;</span>
+&lt;path d=<span class="s">"M87 41 C91 38 96 38 ..."</span>
+      fill=<span class="s">"#000"</span>/&gt;
+&lt;path d=<span class="s">"M112 43 C114 41 ..."</span>
+      fill=<span class="s">"#000"</span>/&gt;
+<span class="c">&lt;!-- no &lt;text&gt; left --&gt;</span></div>
+          </div>
+          <div class="feature-side">
+            <div class="demo-card-label">Result in LightBurn / Glowforge</div>
+            <svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" style="background:#0e0e12;border-radius:8px;">
+              <rect x="8" y="8" width="244" height="124" rx="8" fill="none" stroke="#3a3a45"/>
+              <!-- outlined "Aria" as decorative paths -->
+              <path d="M40 100 L60 40 L80 100 M48 80 L72 80" fill="none" stroke="#c4f542" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M95 100 L95 50 M95 50 Q115 40 130 55 M95 75 Q110 70 125 80" fill="none" stroke="#c4f542" stroke-width="3" stroke-linecap="round"/>
+              <path d="M145 100 L145 45 M145 55 Q165 45 175 60 L175 100 M145 80 Q165 75 175 85" fill="none" stroke="#c4f542" stroke-width="3" stroke-linecap="round"/>
+              <path d="M195 100 L195 50 M195 50 Q210 45 215 55 M195 70 Q210 65 215 75 M195 90 Q210 85 215 95" fill="none" stroke="#c4f542" stroke-width="3" stroke-linecap="round"/>
+              <text x="130" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#71717a">outlined · no fonts needed</text>
+            </svg>
+            <p class="muted" style="font-size:12.5px;margin:0;">Identical rendering on every machine, every OS, every laser. Send the file to a customer and it still cuts correctly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+        <h3 class="h3">CSV-aware filename patterns</h3>
+        <p>Name every output file with <span class="kbd">{OrderID}_{Name}.svg</span> or any pattern you like. Order IDs flow straight from Etsy into your file system, so fulfillment is one drag-and-drop away.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L2 7 L12 12 L22 7 Z"/><path d="M2 17 L12 22 L22 17"/><path d="M2 12 L12 17 L22 12"/></svg></div>
+        <h3 class="h3">Live row-by-row preview</h3>
+        <p>Step through every CSV row before generating. See exactly how the placeholder fills, how the outlined text looks, and catch typos before you waste a sheet of walnut plywood.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3 class="h3">13 bundled laser-friendly fonts</h3>
+        <p>Inter, Roboto, Montserrat, Oswald, Bebas Neue, Anton, Pacifico, Great Vibes, Lobster, Lora, Playfair, Ranchers, Source Code Pro — all SIL Open Font License, all outlined to paths on export.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 class="h3">100% in-browser · privacy-first</h3>
+        <p>Your customer CSV and your SVG templates never touch a server. All parsing, outlining, and zipping happens in your browser. Critical for Etsy seller privacy and GDPR/CCPA peace of mind.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+        <h3 class="h3">DXF export for older CNC controllers <span class="badge">Pro</span></h3>
+        <p>Some CNC routers and plasma tables only read DXF. Pro exports a flattened-polyline DXF alongside every SVG — curves tessellated, ready for any CAM post-processor.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3 class="h3">Handles 1,000+ rows per batch</h3>
+        <p>Sequential processing with progress feedback keeps memory flat even on huge Etsy back-catalogs. No timeouts, no crashed tabs, no "please split your CSV into chunks".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ USE CASES ============================ -->
+<section class="section" id="use-cases">
+  <div class="container">
+    <div class="sec-head center">
+      <div class="eyebrow">Use cases</div>
+      <h2 class="h2">Who batches with Mergi-vyo</h2>
+      <p class="lead">Anywhere the same shape needs to be cut a hundred times with one word different each time.</p>
+    </div>
+    <div class="usecases">
+      <div class="usecase"><h3 class="h3">Etsy personalized gifts</h3><p>Wedding signs, baby-name nightlights, family-establishment plaques. One template, the whole order queue, cut in an afternoon.</p></div>
+      <div class="usecase"><h3 class="h3">Glowforge &amp; xProof name tags</h3><p>Conference badges, school locker tags, pet ID tags. Bulk-personalize from a Google Form export without re-opening Inkscape.</p></div>
+      <div class="usecase"><h3 class="h3">LightBurn batch engraving</h3><p>Trophy plates, dog tags, serial-number plates. Outline first, then queue hundreds of files with consistent font rendering.</p></div>
+      <div class="usecase"><h3 class="h3">CNC signage &amp; house numbers</h3><p>Address signs, business names, wayfinding. Output DXF for routers that prefer it, SVG for everything else.</p></div>
+      <div class="usecase"><h3 class="h3">Craft-fair prep runs</h3><p>Pre-cut a wall of names for the next market. Drop in a list of last year's best-sellers and restock in one generate.</p></div>
+      <div class="usecase"><h3 class="h3">Print-on-demand fulfillment</h3><p>Match Shopify order CSVs to product templates. Hand the ZIP to your cutter operator and you're done for the day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRICING ============================ -->
+<section class="section" id="pricing" style="background: var(--bg-2);">
+  <div class="container">
+    <div class="sec-head center">
+      <div class="eyebrow">Pricing</div>
+      <h2 class="h2">Free to start. Cheap to keep.</h2>
+      <p class="lead">Product-led: the free tier is genuinely useful. Upgrade only when you outgrow it.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3 class="h3">Free</h3>
+        <div class="plan-price">$0</div>
+        <div class="plan-desc">For trying it out and small craft-fair runs.</div>
+        <ul>
+          <li><span class="tick">✓</span><span>Up to 20 rows per export</span></li>
+          <li><span class="tick">✓</span><span>Text-to-path font outlining</span></li>
+          <li><span class="tick">✓</span><span>SVG ZIP output</span></li>
+          <li><span class="tick">✓</span><span>All 13 bundled fonts</span></li>
+          <li><span class="cross">✕</span><span class="dim">DXF export</span></li>
+          <li><span class="cross">✕</span><span class="dim">Unlimited batch rows</span></li>
+        </ul>
+        <a href="app.html" class="btn btn-ghost btn-block">Start free</a>
+      </div>
+
+      <div class="plan featured">
+        <div class="plan-tag">Most popular</div>
+        <h3 class="h3">Pro</h3>
+        <div class="plan-price">$12<span class="per">/mo</span></div>
+        <div class="plan-desc">For active Etsy shops and small studios.</div>
+        <ul>
+          <li><span class="tick">✓</span><span><strong>Unlimited</strong> rows per export</span></li>
+          <li><span class="tick">✓</span><span>Text-to-path font outlining</span></li>
+          <li><span class="tick">✓</span><span><strong>DXF export</strong> per row</span></li>
+          <li><span class="tick">✓</span><span>SVG ZIP output</span></li>
+          <li><span class="tick">✓</span><span>Custom filename patterns</span></li>
+          <li><span class="tick">✓</span><span>Priority email support</span></li>
+        </ul>
+        <a href="app.html?upgrade=pro" class="btn btn-primary btn-block">Upgrade to Pro</a>
+      </div>
+
+      <div class="plan">
+        <h3 class="h3">Lifetime</h3>
+        <div class="plan-price">$109<span class="per">once</span></div>
+        <div class="plan-desc">Pay once, batch forever. No subscription.</div>
+        <ul>
+          <li><span class="tick">✓</span><span>Everything in Pro</span></li>
+          <li><span class="tick">✓</span><span>One-time payment — no renewals</span></li>
+          <li><span class="tick">✓</span><span>All future features included</span></li>
+          <li><span class="tick">✓</span><span>Use on unlimited devices</span></li>
+          <li><span class="tick">✓</span><span>Commercial use allowed</span></li>
+          <li><span class="tick">✓</span><span>Lifetime updates</span></li>
+        </ul>
+        <a href="app.html?upgrade=lifetime" class="btn btn-ghost btn-block">Get lifetime</a>
+      </div>
+    </div>
+    <p class="dim center" style="font-size:12.5px; margin-top:24px;">Prices in USD. Checkout is simulated in this demo build — no card is charged. Wire it to Stripe/Lemon Squeezy in production.</p>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="sec-head center">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="h2">Questions, answered.</h2>
+    </div>
+    <div class="faq" id="faqList">
+      <!-- populated by JS for accessibility + animation -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CTA BAND ============================ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div class="eyebrow center" style="justify-content:center;">Ready when you are</div>
+      <h2 class="h2">Stop hand-renaming 200 SVGs by midnight.</h2>
+      <p class="lead">Open the tool, drop your template and CSV, and have a ZIP of cut-ready, font-outlined files before your coffee gets cold.</p>
+      <div class="hero-cta">
+        <a href="app.html" class="btn btn-primary">Open Mergi-vyo →</a>
+        <a href="#pricing" class="btn btn-ghost">See pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand"><span class="brand-mark">M</span><span>Mergi-vyo</span></a>
+        <p>The variable-data SVG batch generator for laser cutters, CNC operators, and Etsy makers. Built by makers, for makers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="app.html">Open the tool</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#how-it-works">How it works</a>
+        <a href="#use-cases">Use cases</a>
+        <a href="samples/name-tag-template.svg">Sample template</a>
+        <a href="samples/etsy-orders-sample.csv">Sample CSV</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Mergi-vyo. All rights reserved.</span>
+      <span>Made for laser cutters, CNC routers, and Etsy makers.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/landing.js"></script>
+</body>
+</html>

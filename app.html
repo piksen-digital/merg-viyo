@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mergi-vyo — Batch Generator (SVG + CSV → ZIP)</title>
+  <meta name="description" content="Upload an SVG template with placeholders and an order CSV. Generate a ZIP of cut-ready, font-outlined SVGs in your browser. Free up to 20 rows." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4f542'/%3E%3Cpath d='M9 9h3v14H9zM14 9h3v14h-3zM19 9h4v14h-4z' fill='%230a0a0b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/" class="brand"><span class="brand-mark">M</span><span>Mergi-vyo</span></a>
+    <div class="nav-links">
+      <a href="/#how-it-works">How it works</a>
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <span class="badge" id="planBadge">Free · 20 rows/export</span>
+      <a href="/#pricing" class="btn btn-primary btn-sm" id="upgradeNavBtn">Upgrade</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/#how-it-works">How it works</a>
+    <a href="/#features">Features</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/">← Back to home</a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<section style="padding: 32px 0 8px;">
+  <div class="container">
+    <div class="eyebrow">The tool</div>
+    <h1 class="h2" style="margin-bottom:8px;">Batch Generator</h1>
+    <p class="muted" style="margin:0;">Drop a template, drop a CSV, get a ZIP. Everything runs in your browser.</p>
+  </div>
+</section>
+
+<!-- APP -->
+<main class="app-wrap">
+  <div class="container">
+    <div class="app-grid">
+
+      <!-- LEFT: Controls -->
+      <div>
+        <!-- Step 1: SVG template -->
+        <div class="panel">
+          <h3 class="h3"><span class="step-pill">01</span> SVG template</h3>
+          <p class="panel-sub">One .svg file with <code>{{placeholders}}</code>.</p>
+          <div class="dropzone" id="svgDrop" tabindex="0" role="button" aria-label="Upload SVG template">
+            <div class="dropzone-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="dropzone-title">Drop SVG or click to browse</div>
+            <div class="dropzone-hint">.svg · stays in your browser</div>
+          </div>
+          <input type="file" id="svgInput" accept=".svg,image/svg+xml" hidden />
+          <div id="svgFilePill" class="file-pill hidden">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="fname" id="svgFileName">—</span>
+            <span class="fmeta" id="svgFileMeta">—</span>
+            <button class="fclear" id="svgClear" aria-label="Remove SVG">×</button>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn btn-ghost btn-sm" id="loadSampleSvg">Load sample template</button>
+          </div>
+        </div>
+
+        <!-- Step 2: CSV -->
+        <div class="panel">
+          <h3 class="h3"><span class="step-pill">02</span> Order CSV</h3>
+          <p class="panel-sub">Etsy / Shopify / Google Sheets export.</p>
+          <div class="dropzone" id="csvDrop" tabindex="0" role="button" aria-label="Upload CSV">
+            <div class="dropzone-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="dropzone-title">Drop CSV or click to browse</div>
+            <div class="dropzone-hint">.csv · UTF-8 recommended</div>
+          </div>
+          <input type="file" id="csvInput" accept=".csv,text/csv" hidden />
+          <div id="csvFilePill" class="file-pill hidden">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span class="fname" id="csvFileName">—</span>
+            <span class="fmeta" id="csvFileMeta">—</span>
+            <button class="fclear" id="csvClear" aria-label="Remove CSV">×</button>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn btn-ghost btn-sm" id="loadSampleCsv">Load sample CSV</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Options -->
+        <div class="panel">
+          <h3 class="h3"><span class="step-pill">03</span> Options</h3>
+          <p class="panel-sub">Tune the output, then generate.</p>
+
+          <div class="field">
+            <label for="filenamePattern">Filename pattern</label>
+            <input type="text" id="filenamePattern" value="{OrderID}_{Name}.svg" placeholder="{OrderID}_{Name}.svg" />
+            <div class="field-hint">Use <code>{ColumnName}</code> tokens. Auto-detected if blank.</div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="t-label">Text → path font outlining</div>
+              <div class="t-desc">Solves LightBurn / Glowforge missing-font errors. <strong>Recommended.</strong></div>
+            </div>
+            <div class="toggle on" id="toggleOutline" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="t-label">Also export DXF per row <span class="locked-overlay">PRO</span></div>
+              <div class="t-desc">Flattened-polyline DXF for CNC controllers.</div>
+            </div>
+            <div class="toggle" id="toggleDxf" role="switch" aria-checked="false" tabindex="0"></div>
+          </div>
+
+          <hr class="divider" />
+
+          <button class="btn btn-primary btn-block" id="generateBtn" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 3l14 9-14 9V3z"/></svg>
+            <span>Generate ZIP</span>
+          </button>
+
+          <div class="progress-wrap hidden" id="progressWrap">
+            <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="progress-meta">
+              <span id="progressLabel">Preparing…</span>
+              <span id="progressCount">0 / 0</span>
+            </div>
+          </div>
+
+          <div class="result-box" id="resultBox">
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-meta" id="resultMeta"></div>
+            <button class="btn btn-primary btn-sm" id="downloadBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download ZIP</span>
+            </button>
+            <div class="warnings-list" id="warningsList"></div>
+          </div>
+
+          <div class="upgrade-banner hidden" id="upgradeBanner">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 2 L15 9 L22 9 L17 14 L19 21 L12 17 L5 21 L7 14 L2 9 L9 9 Z"/></svg>
+            <div class="ub-text">
+              <div class="ub-title">Free tier limit hit</div>
+              <div class="ub-sub" id="upgradeBannerSub">Upgrade for unlimited rows, DXF export, and commercial batch runs.</div>
+            </div>
+            <a href="/#pricing" class="btn btn-primary btn-sm">See plans</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Preview -->
+      <div>
+        <div class="preview-pane">
+          <div class="preview-head">
+            <h3 class="h3">Live preview</h3>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="badge" id="placeholderBadge">No template loaded</span>
+            </div>
+          </div>
+
+          <div id="previewEmpty" class="preview-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <div>Load a template + CSV to preview each row.</div>
+          </div>
+
+          <div id="previewContent" class="hidden">
+            <div class="preview-canvas grid-bg" id="previewCanvas"></div>
+            <div class="row-strip">
+              <span class="rs-label">Row</span>
+              <button class="row-nav-btn" id="rowPrev" aria-label="Previous row">‹</button>
+              <span class="row-nav-info" id="rowInfo">1 / 1</span>
+              <button class="row-nav-btn" id="rowNext" aria-label="Next row">›</button>
+              <div style="flex:1;"></div>
+              <span class="badge" id="outlineBadge">outlined</span>
+            </div>
+            <div style="margin-top:12px; font-size:12.5px; color:var(--text-3); font-family:var(--mono);" id="rowDataDump"></div>
+          </div>
+        </div>
+
+        <!-- Detected placeholders helper -->
+        <div class="panel" id="placeholderPanel" style="display:none;">
+          <h3 class="h3">Detected placeholders</h3>
+          <p class="panel-sub">Match these to your CSV columns (case-insensitive).</p>
+          <div id="placeholderList" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+          <div id="csvColumnsPanel" style="margin-top:14px;display:none;">
+            <div class="demo-card-label" style="margin-bottom:8px;">CSV columns</div>
+            <div id="csvColumnsList" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- Toasts -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- Libraries + engine + app -->
+<script src="vendor/opentype.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/papaparse.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
